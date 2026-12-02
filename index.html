@@ -21,14 +21,13 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
+/* dark blue look on every device (was: only when the computer is in dark mode) */
   :root:not([data-theme="light"]){
     --bg:#0A1A2D; --surface:#102A45; --ink:#EAF1F8; --ink2:#9FB3C8; --line:#26496F; --soft:#183A5E;
     --hero:#1D4872; --meter:#6AA9E8; --meter-p:#2F5F93;
     --warn:#F2C879; --warn-bg:#3A2D12; --bad:#F5A39E; --bad-bg:#3E1B1A; --good:#8FD8B0; --good-bg:#123826;
     color-scheme:dark;
   }
-}
 :root[data-theme="dark"]{
   --bg:#0A1A2D; --surface:#102A45; --ink:#EAF1F8; --ink2:#9FB3C8; --line:#26496F; --soft:#183A5E;
   --hero:#1D4872; --meter:#6AA9E8; --meter-p:#2F5F93;
@@ -96,12 +95,11 @@ p{margin:0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 html[data-theme="dark"] .btn{border-color:#6AA9E8;color:#BFD9F5}
 html[data-theme="dark"] .btn.primary{background:#2C6AAA;border-color:#2C6AAA;color:#fff}
-@media (prefers-color-scheme: dark){
+/* dark blue look on every device (was: only when the computer is in dark mode) */
   html:not([data-theme="light"]) .btn{border-color:#6AA9E8;color:#BFD9F5}
   html:not([data-theme="light"]) .btn.primary{background:#2C6AAA;border-color:#2C6AAA;color:#fff}
   html:not([data-theme="light"]) .btn.on-dark{background:#fff;color:var(--navy);border-color:#fff}
   html:not([data-theme="light"]) .btn.line-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
-}
 
 /* hero */
 .next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
@@ -334,7 +332,8 @@ input[type=file]{display:none}
 /* calendar background */
 :root{--gold:#C9A227;--olap:#D79A00;--paper:#FFFFFF;--paper-ink:#15385A;--paper-line:#C9D5E3;--paper-head:#DCE5EF;--paper-back:#E6ECF3;--bg-op:.42}
 :root[data-theme="dark"]{--paper:#123251;--paper-ink:#CFE0F2;--paper-line:#2A5179;--paper-head:#1A3D61;--paper-back:#1A3D61;--bg-op:.4}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#123251;--paper-ink:#CFE0F2;--paper-line:#2A5179;--paper-head:#1A3D61;--paper-back:#1A3D61;--bg-op:.4}}
+/* dark blue look on every device (was: only when the computer is in dark mode) */
+:root:not([data-theme="light"]){--paper:#123251;--paper-ink:#CFE0F2;--paper-line:#2A5179;--paper-head:#1A3D61;--paper-back:#1A3D61;--bg-op:.4}
 #bgcal{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:var(--bg-op)}
 #bgcal.bg-off{display:none}
 main{position:relative;z-index:1}
@@ -354,7 +353,8 @@ main{position:relative;z-index:1}
 /* See-through panels: on every page except Overview the background calendar shows faintly through */
 :root{--glass:72%}
 :root[data-theme="dark"]{--glass:76%}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:76%}}
+/* dark blue look on every device (was: only when the computer is in dark mode) */
+:root:not([data-theme="light"]){--glass:76%}
 @supports (background:color-mix(in srgb,red 50%,transparent)){
   body:not([data-page="overview"]) .card{background:color-mix(in srgb,var(--surface) var(--glass),transparent)}
   body:not([data-page="overview"]) .card.dept{background:color-mix(in srgb,color-mix(in srgb,var(--gc,#15385A) 12%,var(--surface)) var(--glass),transparent)}
@@ -396,7 +396,7 @@ body.locked .tabs,body.locked .top-right{display:none!important}
 'use strict';
 
 /* ================= constants ================= */
-var APP_ID='pelorus-crew-leave-tracker', SCHEMA=1, APP_VERSION='2.3 (2 Dec 2026)';
+var APP_ID='pelorus-crew-leave-tracker', SCHEMA=1, APP_VERSION='2.3.1 (2 Dec 2026)';
 var LS_KEY='pelorus-leave:v1', LS_UNDO='pelorus-leave:prerestore', LS_UNSYNCED='pelorus-leave:unsynced';
 var DAY=86400000;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

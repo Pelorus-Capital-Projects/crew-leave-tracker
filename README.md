@@ -10,6 +10,7 @@ Plans and tracks crew leave on a yacht: rotation order for deck and interior, fl
 - **Quicker dates:** type dates as numbers (DD/MM/YYYY) and the box jumps from day to month to year by itself; a calendar button sits beside every date.
 - **Overlapping leave allowed:** two crew from the same department can be away at the same time. The app notes the overlap but never blocks it.
 - **Department colours:** deck shows darker than interior on Overview, Rotation, Crew and the Leave balances blocks, with department names in gold.
+- **Dark blue look on every computer** (2.3.1): the app now always uses the dark blue colours, whatever the computer's own light or dark setting.
 - **Turning-calendar background:** a month-and-year page turns slowly behind the app. Overview stays solid; the other pages let it show through faintly. Change it under **Settings → Background** (turning, still, or plain).
 
 ## Login
