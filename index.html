@@ -65,6 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 main{max-width:1200px;margin:0 auto;padding:22px 22px 70px}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.page-head>div:first-child{background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-radius:12px;padding:6px 16px 8px 12px;margin:-6px 0 -8px -12px}
 h1.pt{font:600 36px/1.05 var(--head-font);margin:0;letter-spacing:.005em}
 h2{font:600 23px/1.15 var(--head-font);margin:0}
 h3{font:600 18px/1.2 var(--head-font);margin:0 0 8px}
@@ -200,7 +201,7 @@ html[data-theme="dark"] .btn.primary{background:#2C6AAA;border-color:#2C6AAA;col
 .dnum{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:12px;font:600 14px var(--head-font)}
 .cell.today .dnum{background:var(--navy);color:#fff}
 .cell.sel{box-shadow:inset 0 0 0 2px var(--navy-2)}
-.cell.clash::after{content:"";position:absolute;right:6px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.cell.clash::after{content:"";position:absolute;right:6px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--olap)}
 .chip{display:flex;gap:5px;align-items:center;font-size:12.5px;line-height:1.25;padding:2px 6px;border-radius:5px;color:#fff;background-color:var(--gc);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip em{font-style:normal;opacity:.85;font-size:11.5px}
 .chip.travel{background-image:linear-gradient(135deg,rgba(255,255,255,.3) 25%,transparent 25% 50%,rgba(255,255,255,.3) 50% 75%,transparent 75%);background-size:9px 9px}
@@ -211,7 +212,7 @@ html[data-theme="dark"] .btn.primary{background:#2C6AAA;border-color:#2C6AAA;col
 .legend i{width:22px;height:12px;border-radius:3px;background:var(--navy)}
 .legend i.t{background-color:var(--navy);background-image:linear-gradient(135deg,rgba(255,255,255,.3) 25%,transparent 25% 50%,rgba(255,255,255,.3) 50% 75%,transparent 75%);background-size:9px 9px}
 .legend i.p{background:transparent;border:1.5px dashed var(--navy-2)}
-.legend i.c{width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.legend i.c{width:10px;height:10px;border-radius:50%;background:var(--olap)}
 .day-detail{margin-top:16px}
 .tl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .tl-in{position:relative}
@@ -229,7 +230,7 @@ html[data-theme="dark"] .btn.primary{background:#2C6AAA;border-color:#2C6AAA;col
 .bar{position:absolute;top:6px;height:24px;border-radius:5px;background:var(--gc);color:#fff;font-size:12px;display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;cursor:pointer;z-index:2;border:0}
 .bar.past{opacity:.5}
 .bar.planned{opacity:.78;outline:1.5px dashed rgba(255,255,255,.85);outline-offset:-3px}
-.bar.clash{box-shadow:0 0 0 2px var(--bad)}
+.bar.clash{box-shadow:0 0 0 2px var(--olap)}
 .bar .tr{position:absolute;top:0;bottom:0;width:var(--ppd);background-image:linear-gradient(135deg,rgba(255,255,255,.4) 25%,transparent 25% 50%,rgba(255,255,255,.4) 50% 75%,transparent 75%);background-size:7px 7px}
 .tmark{position:absolute;top:6px;height:24px;border-radius:3px;z-index:2;background-color:var(--gc);background-image:linear-gradient(135deg,rgba(255,255,255,.45) 25%,transparent 25% 50%,rgba(255,255,255,.45) 50% 75%,transparent 75%);background-size:7px 7px}
 
@@ -300,6 +301,71 @@ input[type=file]{display:none}
   .lrow .c-act{flex-wrap:wrap;justify-content:flex-start;width:100%;min-width:0;margin-left:0;gap:4px 14px}
   .lrow .chk{white-space:nowrap}
 }
+
+/* departments */
+.dept{border-left:5px solid var(--gc,#15385A)}
+@supports (background:color-mix(in srgb,red 10%,white)){
+  .dept{background:color-mix(in srgb,var(--gc,#15385A) 12%,var(--surface))}
+  .drow{background:color-mix(in srgb,var(--gc,#15385A) 10%,transparent)}
+}
+.dpanel{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.dpanel.solid,.dept.dpanel.solid{background:var(--gc);border-color:var(--gc);color:#fff;--ink2:rgba(255,255,255,.8);--soft:rgba(255,255,255,.22);--meter:#FFFFFF;--meter-p:rgba(255,255,255,.55);--bad:#FFB4AB}
+.dname{display:inline-block;background:var(--gold);color:#15385A;border-radius:8px;padding:5px 14px;font:700 16px/1.2 var(--head-font);margin:0 0 12px;letter-spacing:.01em}
+.list>.row.drow{border-top:0;border-left:4px solid var(--gc,#15385A);border-radius:8px;padding:10px 10px 10px 12px;margin-top:6px}
+.list>.row.drow:first-child{margin-top:0}
+.tag.olap{background:transparent;border:1px solid var(--olap);color:var(--ink)}
+/* flights */
+.flbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:2px 0 12px;background:var(--bg)}
+.flrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.flbox .lab+.flrow{border-top:0}
+.flrow .fltick{flex:0 0 190px}
+.flrow .flinput{flex:1 1 150px;width:auto;min-width:0;text-transform:uppercase;letter-spacing:.03em}
+.paidgrp{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}.paidlab{font-size:13px;color:var(--ink2)}
+.seg.paid button{padding:6px 14px}
+.fltxt{color:var(--ink);margin-top:2px}
+.fltxt .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px;fill:currentColor;stroke:none}
+/* date fields */
+.dfield{position:relative;display:flex;align-items:stretch;flex:1;min-width:0}
+.dfield .dtext{flex:1;min-width:0;padding-right:44px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.dfield .dtext.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.dfield .dpick{position:absolute;right:3px;top:3px;bottom:3px;width:38px;border-radius:6px;display:grid;place-items:center;color:var(--ink2);cursor:pointer;overflow:hidden}
+.dfield .dpick:hover{background:var(--soft);color:var(--ink)}
+.dfield .dpick input.dnative{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+/* calendar background */
+:root{--gold:#C9A227;--olap:#D79A00;--paper:#FFFFFF;--paper-ink:#15385A;--paper-line:#C9D5E3;--paper-head:#DCE5EF;--paper-back:#E6ECF3;--bg-op:.42}
+:root[data-theme="dark"]{--paper:#123251;--paper-ink:#CFE0F2;--paper-line:#2A5179;--paper-head:#1A3D61;--paper-back:#1A3D61;--bg-op:.4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#123251;--paper-ink:#CFE0F2;--paper-line:#2A5179;--paper-head:#1A3D61;--paper-back:#1A3D61;--bg-op:.4}}
+#bgcal{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:var(--bg-op)}
+#bgcal.bg-off{display:none}
+main{position:relative;z-index:1}
+.bgstage{position:absolute;top:calc(env(safe-area-inset-top,0px) + 84px);bottom:26px;left:max(16px,calc(50% - 570px));right:max(16px,calc(50% - 570px))}
+.bgpage{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:0 10px 40px rgba(10,30,60,.12);overflow:hidden}
+.bgcur,.bgflap{will-change:clip-path,transform}
+.bgflapwrap{position:absolute;inset:0;filter:drop-shadow(-8px 8px 14px rgba(10,30,60,.28));visibility:hidden}
+.bgflap{transform-origin:0 0;background:linear-gradient(to top right,var(--paper-back) 0%,var(--paper) 62%,var(--paper-back) 100%);box-shadow:none}
+.bghead{position:relative;background:var(--paper-head);color:var(--paper-ink);padding:22px 28px 16px;display:flex;align-items:baseline;gap:14px}
+.bgm{font:600 clamp(34px,6vw,64px)/1 var(--head-font);letter-spacing:.01em}
+.bgy{font:500 clamp(20px,3vw,32px)/1 var(--head-font);opacity:.75}
+.bgring{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);opacity:.9}
+.bgring:first-child{left:22%}.bgring:nth-child(2){right:22%}
+.bgbody{flex:1}
+@media (max-width:820px){.bgstage{top:calc(env(safe-area-inset-top,0px) + 72px);bottom:calc(88px + env(safe-area-inset-bottom,0px));left:10px;right:10px}.bghead{padding:18px 16px 12px}}
+@media print{#bgcal{display:none}}
+/* See-through panels: on every page except Overview the background calendar shows faintly through */
+:root{--glass:72%}
+:root[data-theme="dark"]{--glass:76%}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:76%}}
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  body:not([data-page="overview"]) .card{background:color-mix(in srgb,var(--surface) var(--glass),transparent)}
+  body:not([data-page="overview"]) .card.dept{background:color-mix(in srgb,color-mix(in srgb,var(--gc,#15385A) 12%,var(--surface)) var(--glass),transparent)}
+  body:not([data-page="overview"]) .cal-grid{gap:0;background:transparent;border-width:1px 0 0 1px}
+  body:not([data-page="overview"]) .cell{background:color-mix(in srgb,var(--surface) var(--glass),transparent);box-shadow:inset -1px -1px 0 var(--line)}
+  body:not([data-page="overview"]) .cell.other{background:color-mix(in srgb,var(--bg) var(--glass),transparent)}
+  body:not([data-page="overview"]) .cell:hover{background:color-mix(in srgb,var(--soft) 85%,transparent)}
+  body:not([data-page="overview"]) .cell.sel{box-shadow:inset 0 0 0 2px var(--navy-2)}
+  body:not([data-page="overview"]) .tl{background:color-mix(in srgb,var(--surface) var(--glass),transparent)}
+}
+
 body.locked .tabs,body.locked .top-right{display:none!important}
 .lock-wrap{max-width:440px;margin:6vh auto 40px}
 .lock-card{padding:26px 24px}
@@ -311,6 +377,7 @@ body.locked .tabs,body.locked .top-right{display:none!important}
 </style>
 </head>
 <body>
+<div id="bgcal" aria-hidden="true"></div>
 <header class="top">
   <div class="brand" id="brand"></div>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -329,7 +396,7 @@ body.locked .tabs,body.locked .top-right{display:none!important}
 'use strict';
 
 /* ================= constants ================= */
-var APP_ID='pelorus-crew-leave-tracker', SCHEMA=1, APP_VERSION='2.2 (16 Nov 2026)';
+var APP_ID='pelorus-crew-leave-tracker', SCHEMA=1, APP_VERSION='2.3 (2 Dec 2026)';
 var LS_KEY='pelorus-leave:v1', LS_UNDO='pelorus-leave:prerestore', LS_UNSYNCED='pelorus-leave:unsynced';
 var DAY=86400000;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -351,6 +418,7 @@ var ICONS={
   crew:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.7 0 4.5 1.8 4.5 4.8"/>',
   backup:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  plane:'<path d="M10.5 21l2-7.5H18a2 2 0 0 0 0-4h-5.5l-2-7.5h-2l1.5 7.5H5.5L4 7.5H2.5l1 4-1 4H4l1.5-2H10L8.5 21z"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   left:'<path d="M15 5l-7 7 7 7"/>',
@@ -395,7 +463,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
 function $(s,r){return (r||document).querySelector(s);}
 function val(id){var e=document.getElementById(id);return e?e.value:'';}
-function setVal(id,v){var e=document.getElementById(id);if(e)e.value=v;}
+function setVal(id,v){var e=document.getElementById(id);if(e)e.value=v;
+  var t=document.querySelector('.dtext[data-for="'+id+'"]'); if(t){t.value=isIso(v)?toDMY(v):'';t.classList.remove('bad');}
+  var n=document.querySelector('.dnative[data-for="'+id+'"]'); if(n) n.value=isIso(v)?v:'';}
+function cleanFlight(x){return String(x||'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0,12);}
+function paidV(x){return x==='boat'||x==='own'?x:'';}
+function toDMY(s){return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);}
 function chk(id){var e=document.getElementById(id);return !!(e&&e.checked);}
 function firstName(n){return String(n).trim().split(/\s+/)[0]||'';}
 function initials(n){var p=String(n).trim().split(/\s+/);return ((p[0]||'').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();}
@@ -431,7 +504,7 @@ function normalize(s){
   var tsN=isIso(st.trackStart)?pd(st.trackStart):null, crewIds={};
   out.crew=out.crew.filter(function(c){return !c.demo;}); out.crew.forEach(function(c){crewIds[c.id]=1;});
   out.leaves=(Array.isArray(s.leaves)?s.leaves:[]).filter(function(l){return l&&sid(l.id)&&l.crewId&&isIso(l.off)&&isIso(l.back)&&pd(l.back)>pd(l.off)&&!l.demo&&crewIds[sid(l.crewId)]&&(tsN===null||pd(l.off)>=tsN);}).map(function(l){
-    return {id:sid(l.id),crewId:sid(l.crewId),off:l.off,back:l.back,note:String(l.note||''),booked:!!l.booked,returnBooked:!!l.returnBooked,travelOut:isIso(l.travelOut)?l.travelOut:null,travelBack:isIso(l.travelBack)?l.travelBack:null,mode:l.mode==='auto'?'auto':'manual',demo:!!l.demo};
+    return {id:sid(l.id),crewId:sid(l.crewId),off:l.off,back:l.back,note:String(l.note||''),booked:!!l.booked,returnBooked:!!l.returnBooked,travelOut:isIso(l.travelOut)?l.travelOut:null,travelBack:isIso(l.travelBack)?l.travelBack:null,outFlight:cleanFlight(l.outFlight),retFlight:cleanFlight(l.retFlight),outPaid:paidV(l.outPaid),retPaid:paidV(l.retPaid),mode:l.mode==='auto'?'auto':'manual',demo:!!l.demo};
   });
   return out;
 }
@@ -456,6 +529,9 @@ function chargedBounds(o,b){var m=state.settings.dayCount;return m==='inclusive'
 
 /* ================= leave maths ================= */
 function travelTxt(l){var a=[];if(l.travelOut)a.push('home '+fmtDS(pd(l.travelOut)));if(l.travelBack)a.push('back '+fmtDS(pd(l.travelBack)));return a.length?'Travel: '+a.join(', '):'';}
+function paidTxt(v){return v==='boat'?'boat paid':v==='own'?'own flight':'';}
+function oneFlight(num,paid){var a=[];if(num)a.push(num);if(paid)a.push(paidTxt(paid));return a.join(', ');}
+function flightTxt(l){var a=[];if(l.outFlight||l.outPaid)a.push('home '+oneFlight(l.outFlight,l.outPaid));if(l.retFlight||l.retPaid)a.push('back '+oneFlight(l.retFlight,l.retPaid));return a.length?'Flights: '+a.join(' · '):'';}
 function chargedRange(l){return chargedBounds(pd(l.off),pd(l.back));}
 function leaveDays(l){var r=chargedRange(l);return Math.max(0,r[1]-r[0]+1);}
 function crewNow(c,t){
@@ -558,10 +634,6 @@ function findConflicts(){
 }
 function getWarnings(){
   var w=[], t=todayN(), y0=leaveYearOf(t);
-  findConflicts().ranges.forEach(function(r){
-    var g=groupById(r.gid);
-    w.push({lvl:'bad',text:g.name+': '+r.names.join(' and ')+' are away together '+(r.from===r.to?'on '+fmtDS(r.from):fmtDS(r.from)+' to '+fmtDS(r.to))+'. Limit is '+r.max+' away at a time.'});
-  });
   activeCrew().forEach(function(c){
     [y0,y0+1].forEach(function(y){
       var b=balance(c,y);
@@ -616,10 +688,10 @@ function rebuildGroup(g,t){
       if(fo>=pb||(f.crewId===next.id&&pd(f.back)>=pb)){chain=(!gap&&fo-pb<=7)?chain+1:1;prev=f;}
       continue;
     }
-    var nl=pool.shift()||{id:uid(),note:'',booked:false,returnBooked:false,travelOut:null,travelBack:null,demo:false};
+    var nl=pool.shift()||{id:uid(),note:'',booked:false,returnBooked:false,travelOut:null,travelBack:null,outFlight:'',retFlight:'',outPaid:'',retPaid:'',demo:false};
     var pOff=nl.off, pBack=nl.back, pCrew=nl.crewId;
     nl.crewId=next.id; nl.off=iso(start); nl.back=iso(end); nl.mode='auto';
-    if(pCrew&&pCrew!==nl.crewId){nl.travelOut=null;nl.travelBack=null;}
+    if(pCrew&&pCrew!==nl.crewId){nl.travelOut=null;nl.travelBack=null;nl.outFlight='';nl.retFlight='';nl.outPaid='';nl.retPaid='';}
     else {
       if(nl.travelOut&&pOff&&pOff!==nl.off) nl.travelOut=iso(pd(nl.travelOut)+start-pd(pOff));
       if(nl.travelBack&&pBack&&pBack!==nl.back) nl.travelBack=iso(pd(nl.travelBack)+end-pd(pBack));
@@ -757,16 +829,16 @@ VIEWS.overview=function(){
   if(w.length){h+='<div class="card" style="margin-bottom:16px"><h3>Needs attention</h3>'+w.slice(0,8).map(function(x){return '<div class="msg '+(x.lvl==='info'?'info':x.lvl)+'">'+esc(x.text)+'</div>';}).join('')+(w.length>8?'<p class="muted small">+ '+(w.length-8)+' more</p>':'')+'</div>';}
   var nowList=away.sort(function(a,b){return crewNow(a,t).b-crewNow(b,t).b;}).map(function(c){
     var n=crewNow(c,t), left=n.b-t;
-    return '<div class="row">'+avatar(c)+'<div class="grow"><b>'+esc(c.name)+'</b><span class="muted t">'+esc(c.role)+' · '+esc(groupById(c.group).name)+'</span><span class="t small">'+(n.l.returnBooked?'<span class="muted">Return flight booked</span>':'<b>Return flight not booked</b>')+'</span></div><div style="text-align:right"><b>'+(n.o===t?'Leaving today':'Back '+esc(fmtDS(n.b)))+'</b><div class="muted small">'+(n.o===t?'Back '+esc(fmtDS(n.b)):plural(left,'day')+' to go')+'</div></div>'+btn('Extend or shorten','edit-leave','data-id="'+n.l.id+'"','sm')+'</div>';
+    return '<div class="row drow" style="--gc:'+groupById(c.group).color+'">'+avatar(c)+'<div class="grow"><b>'+esc(c.name)+'</b><span class="muted t">'+esc(c.role)+' · '+esc(groupById(c.group).name)+'</span><span class="t small">'+(n.l.returnBooked||n.l.retFlight?'<span class="muted">Return flight '+(n.l.retFlight?esc(n.l.retFlight):'booked')+(n.l.retPaid?' · '+paidTxt(n.l.retPaid):'')+'</span>':'<b>Return flight not booked</b>')+'</span></div><div style="text-align:right"><b>'+(n.o===t?'Leaving today':'Back '+esc(fmtDS(n.b)))+'</b><div class="muted small">'+(n.o===t?'Back '+esc(fmtDS(n.b)):plural(left,'day')+' to go')+'</div></div>'+btn('Edit','edit-leave','data-id="'+n.l.id+'"','sm')+'</div>';
   }).join('');
   var ev=upcomingEvents(t,60).slice(0,14).map(function(e){
     var p=parts(e.n);
-    return '<div class="row"><div class="daybox"><b>'+p.d+'</b><small>'+MON[p.m]+'</small></div><div class="grow"><b>'+esc(e.c.name)+'</b><span class="muted t">'+(e.k==='to'?'Travel day home':e.k==='tb'?'Travel day back to the vessel':e.k==='out'?'Leave starts'+(e.l.travelOut===e.l.off?' · travel day':'')+' · flight '+(e.l.booked?'booked':'not booked'):'Back on the vessel'+(e.l.travelBack===e.l.back?' · travel day':'')+' · return flight '+(e.l.returnBooked?'booked':'not booked'))+' · '+esc(rel(e.n,t))+'</span></div><span class="tag">'+plural(leaveDays(e.l),'day')+'</span>'+btn('Edit','edit-leave','data-id="'+e.l.id+'"','sm ghost')+'</div>';
+    return '<div class="row drow" style="--gc:'+groupById(e.c.group).color+'"><div class="daybox"><b>'+p.d+'</b><small>'+MON[p.m]+'</small></div><div class="grow"><b>'+esc(e.c.name)+'</b><span class="muted t">'+(e.k==='to'?'Travel day home':e.k==='tb'?'Travel day back to the vessel':e.k==='out'?'Leave starts'+(e.l.travelOut===e.l.off?' · travel day':'')+' · '+(e.l.outFlight?'flight '+esc(e.l.outFlight):'flight '+(e.l.booked?'booked':'not booked'))+(e.l.outPaid?' ('+paidTxt(e.l.outPaid)+')':''):'Back on the vessel'+(e.l.travelBack===e.l.back?' · travel day':'')+' · '+(e.l.retFlight?'return flight '+esc(e.l.retFlight):'return flight '+(e.l.returnBooked?'booked':'not booked'))+(e.l.retPaid?' ('+paidTxt(e.l.retPaid)+')':''))+' · '+esc(rel(e.n,t))+'</span></div><span class="tag">'+plural(leaveDays(e.l),'day')+'</span>'+btn('Edit','edit-leave','data-id="'+e.l.id+'"','sm ghost')+'</div>';
   }).join('');
   h+='<div class="cols" style="margin-bottom:16px"><section class="card"><h2>On leave now</h2>'+(nowList?'<div class="list" style="margin-top:12px">'+nowList+'</div>':'<p class="muted" style="margin-top:8px">Everyone is onboard.</p>')+'</section>'+
      '<section class="card"><h2>Coming up</h2><p class="muted small" style="margin-top:2px">Next 60 days</p>'+(ev?'<div class="list" style="margin-top:12px">'+ev+'</div>':'<p class="muted" style="margin-top:8px">No departures or returns in the next 60 days.</p>')+'</section></div>';
   var y=leaveYearOf(t);
-  h+='<section class="card"><div class="ch"><h2>Leave balances</h2><span class="muted small">Leave year '+esc(leaveYearLabel(y))+' ('+esc((function(r){return fmtS(r[0])+' '+parts(r[0]).y+' to '+fmtS(r[1])+' '+parts(r[1]).y;})(yearRange(y)))+') · days only count once leave starts</span></div><div class="bal" style="margin-top:12px">'+act.slice().sort(function(a,b){return state.settings.groups.map(function(g){return g.id;}).indexOf(a.group)-state.settings.groups.map(function(g){return g.id;}).indexOf(b.group)||(a.order-b.order)||byName(a,b);}).map(function(c){return balanceRow(c,y);}).join('')+'</div></section>';
+  h+='<section class="card"><div class="ch"><h2>Leave balances</h2><span class="muted small">Leave year '+esc(leaveYearLabel(y))+' ('+esc((function(r){return fmtS(r[0])+' '+parts(r[0]).y+' to '+fmtS(r[1])+' '+parts(r[1]).y;})(yearRange(y)))+') · days only count once leave starts</span></div><div class="stack" style="margin-top:12px;gap:10px">'+state.settings.groups.map(function(g){var m=act.filter(function(c){return c.group===g.id;}).sort(function(a,b){return (a.order-b.order)||byName(a,b);});if(!m.length)return '';return '<div class="dept dpanel'+(g.pattern==='rotation'&&m.length>=2?' solid':'')+'" style="--gc:'+g.color+'"><h3 class="dname">'+esc(g.name)+'</h3><div class="bal">'+m.map(function(c){return balanceRow(c,y);}).join('')+'</div></div>';}).join('')+(function(){var known={};state.settings.groups.forEach(function(g){known[g.id]=1;});var o=act.filter(function(c){return !known[c.group];});return o.length?'<div class="dpanel"><h3 class="dname">Unassigned</h3><div class="bal">'+o.map(function(c){return balanceRow(c,y);}).join('')+'</div></div>':'';})()+'</div></section>';
   return h;
 };
 function emptyWelcome(){
@@ -797,7 +869,7 @@ function groupHero(g,t){
   var days=leaveDays({off:iso(info.off),back:iso(info.back)});
   var ov=overlapNote(g,t,info);
   var action=info.leave?btn('Edit this leave','edit-leave','data-id="'+info.leave.id+'"','on-dark sm'):btn('Plan this leave','plan-next','data-gid="'+g.id+'"','on-dark sm');
-  var h='<article class="hero"><header><h2>'+esc(g.name)+'</h2><span>'+(mem.length-awayM.length)+' of '+mem.length+' onboard</span></header><div class="order" aria-label="Rotation order">'+pills+'</div>'+
+  var h='<article class="hero" style="--hero:'+g.color+'"><header><h2>'+esc(g.name)+'</h2></header><div class="order" aria-label="Rotation order">'+pills+'</div>'+
     '<p class="lbl">Next to go</p><p class="who">'+esc(info.crew.name)+'</p><p class="role">'+esc(info.crew.role)+'</p>'+
     '<div class="dates"><div><span>Leaves vessel</span><b>'+esc(fmtDS(info.off))+'</b></div><span class="arrow">'+ic('arrow')+'</span><div><span>Back on vessel</span><b>'+esc(fmtDS(info.back))+'</b></div></div>'+
     '<div class="meta"><span>'+esc(rel(info.off,t))+'</span><span>·</span><span>'+plural(days,'leave day')+'</span><span class="tagd">'+tag+'</span></div>'+
@@ -813,7 +885,7 @@ function flexCard(g,mem,t){
     if(n.away) st='On leave · back '+fmtDS(n.b); else if(nx) st='Next: '+fmtS(pd(nx.off))+' to '+fmtS(pd(nx.back)); else st='No leave planned';
     return '<div class="row">'+avatar(c)+'<div class="grow"><b>'+esc(c.name)+'</b><span class="muted t">'+esc(c.role)+' · '+st+'</span></div><span class="tag">'+(b.left<0?plural(-b.left,'day')+' over':plural(b.left,'day')+' left')+'</span>'+btn('Plan leave','add-leave','data-crew="'+c.id+'"','sm')+'</div>';
   }).join('');
-  return '<article class="card"><div class="ch"><h2>'+esc(g.name)+'</h2><span class="muted small">'+(g.pattern==='rotation'?'Rotation starts when a second person is added':'Flexible leave, no fixed order')+'</span></div><div class="list wrap" style="margin-top:10px">'+rows+'</div></article>';
+  return '<article class="card dept" style="--gc:'+g.color+'"><div class="ch"><h2>'+esc(g.name)+'</h2><span class="muted small">'+(g.pattern==='rotation'?'Rotation starts when a second person is added':'Flexible leave, no fixed order')+'</span></div><div class="list wrap" style="margin-top:10px">'+rows+'</div></article>';
 }
 
 /* ---- calendar ---- */
@@ -826,7 +898,7 @@ VIEWS.calendar=function(){
     '<div class="seg" role="group" aria-label="View"><button data-act="cal-mode" data-mode="month" aria-pressed="'+(c.mode==='month')+'">Month</button><button data-act="cal-mode" data-mode="year" aria-pressed="'+(c.mode==='year')+'">12 months</button></div>'+
     '<div class="gf">'+state.settings.groups.filter(function(g){return state.crew.some(function(x){return x.group===g.id&&x.active;});}).map(function(g){return '<button data-act="cal-group" data-gid="'+g.id+'" aria-pressed="'+(!c.hidden[g.id])+'" style="--gc:'+g.color+'"><i></i>'+esc(g.name)+'</button>';}).join('')+'</div></div>';
   h+=c.mode==='month'?monthGrid(t):timeline(t);
-  h+='<div class="legend"><span><i></i>On leave</span><span><i class="t"></i>Travel day (when added)</span><span><i class="p"></i>Flights not booked yet</span><span><i class="c"></i>Too many away at once</span></div>';
+  h+='<div class="legend"><span><i></i>On leave</span><span><i class="t"></i>Travel day (when added)</span><span><i class="p"></i>Flights not booked yet</span><span><i class="c"></i>More away than usual</span></div>';
   if(c.mode==='month'&&c.sel!=null) h+=dayDetail(c.sel,t);
   return h;
 };
@@ -862,7 +934,7 @@ function dayDetail(n,t){
     var bits=[]; if(x.to===n) bits.push('Travel day home'); if(x.tb===n) bits.push('Travel day back to the vessel');
     if(k==='out') bits.push('Leave starts today'); else if(k==='in') bits.push('Back on the vessel today'); else if(n>x.o&&n<x.b) bits.push('On leave, back '+fmtDS(x.b));
     var txt=bits.join(' · ');
-    return '<div class="row">'+avatar(x.c)+'<div class="grow"><b>'+esc(x.c.name)+'</b><span class="muted t">'+esc(x.c.role)+' · '+txt+'</span></div>'+btn('Edit','edit-leave','data-id="'+x.l.id+'"','sm')+'</div>';
+    return '<div class="row drow" style="--gc:'+groupById(x.c.group).color+'">'+avatar(x.c)+'<div class="grow"><b>'+esc(x.c.name)+'</b><span class="muted t">'+esc(x.c.role)+' · '+txt+'</span></div>'+btn('Edit','edit-leave','data-id="'+x.l.id+'"','sm')+'</div>';
   }).join('')+'</div></section>';
   return h;
 }
@@ -917,10 +989,10 @@ VIEWS.rotation=function(){
 };
 function groupPanel(g,t){
   var mem=membersOf(g.id), rot=g.pattern==='rotation', info=rot?nextInfo(g,t):null;
-  var sub=rot?(mem.length<2?'Add a second person to start the automatic rotation · ':'')+'Automatic: each leave starts the day the previous crew member is back on board · up to '+(mem[0]?Math.max(1,Math.round(mem[0].allowance/(mem[0].blockDays||30))):3)+' leaves each per leave year'+(g.maxAway?' · '+g.maxAway+' away at a time':'')+(g.overlapEvery?' · then a month with everyone onboard before the order starts again':''):'Flexible: leave taken as and when';
+  var sub=rot?(mem.length<2?'Add a second person to start the automatic rotation · ':'')+'Automatic: each leave starts the day the previous crew member is back on board · up to '+(mem[0]?Math.max(1,Math.round(mem[0].allowance/(mem[0].blockDays||30))):3)+' leaves each per leave year'+(g.maxAway?' · usually '+g.maxAway+' away at a time, overlaps allowed':'')+(g.overlapEvery?' · then a month with everyone onboard before the order starts again':''):'Flexible: leave taken as and when';
   var gl=leavesOfGroup(g.id).filter(function(l){var c=crewById(l.crewId);return c&&c.active;});
   var manualFut=gl.filter(function(l){return pd(l.off)>t&&l.mode!=='auto'&&!l.booked&&!l.returnBooked;}).length;
-  var h='<section class="card"><div class="ch"><div><h2>'+esc(g.name)+'</h2><p class="muted small">'+esc(sub)+'</p></div><div class="actions">'+
+  var h='<section class="card dept" style="--gc:'+g.color+'"><div class="ch"><div><h2>'+esc(g.name)+'</h2><p class="muted small">'+esc(sub)+'</p></div><div class="actions">'+
     (rot&&mem.length>1?(manualFut?btn('Recalculate all ('+manualFut+' manual)','recalc-all','data-gid="'+g.id+'"','sm'):'')+(gl.length?btn('Edit next leave','plan-next','data-gid="'+g.id+'"','sm primary'):btn('Plan first leave','plan-next','data-gid="'+g.id+'"','sm primary')):btn('Add leave','add-leave',(mem.length===1?'data-crew="'+mem[0].id+'"':''),'sm primary'))+'</div></div><div style="margin-top:8px">';
   var y=leaveYearOf(t);
   mem.forEach(function(m,i){
@@ -960,8 +1032,8 @@ function leaveRow(l,t){
   var tagCls=st==='planned'?'planned':st==='booked'?'booked':st==='away'?'away':'done';
   var rotG=groupById(c.group).pattern==='rotation'&&membersOf(c.group).length>1, isManual=rotG&&st==='planned'&&l.mode!=='auto';
   var tagTxt=st==='planned'?(rotG?(l.mode==='auto'?'Auto':'Manual'):'Planned'):st==='booked'?'Dates locked':st==='away'?'On leave':'Done';
-  return '<div class="lrow"><div class="c-name">'+avatar(c,true)+'<span>'+esc(c.name)+'</span></div><div class="c-dates">'+esc(fmtFrom(o,b))+' '+ic('arrow').replace('class="ic"','class="ic" style="width:14px;height:14px;vertical-align:-2px"')+' '+esc(fmtDS(b))+(l.note?' <span class="muted small">· '+esc(l.note)+'</span>':'')+(travelTxt(l)?'<span class="muted small" style="display:block">'+esc(travelTxt(l))+'</span>':'')+'</div>'+
-    '<div class="c-days">'+d+'d'+(over?' <span class="tag warn" title="Longer than the block">+'+(d-c.blockDays)+'</span>':'')+'</div><div class="c-stat"><span class="tag '+tagCls+'">'+tagTxt+'</span>'+(clash?' <span class="tag bad" title="Too many away">Clash</span>':'')+'</div>'+
+  return '<div class="lrow"><div class="c-name">'+avatar(c,true)+'<span>'+esc(c.name)+'</span></div><div class="c-dates">'+esc(fmtFrom(o,b))+' '+ic('arrow').replace('class="ic"','class="ic" style="width:14px;height:14px;vertical-align:-2px"')+' '+esc(fmtDS(b))+(l.note?' <span class="muted small">· '+esc(l.note)+'</span>':'')+(travelTxt(l)?'<span class="muted small" style="display:block">'+esc(travelTxt(l))+'</span>':'')+(flightTxt(l)?'<span class="small fltxt" style="display:block">'+ic('plane')+esc(flightTxt(l))+'</span>':'')+'</div>'+
+    '<div class="c-days">'+d+'d'+(over?' <span class="tag warn" title="Longer than the block">+'+(d-c.blockDays)+'</span>':'')+'</div><div class="c-stat"><span class="tag '+tagCls+'">'+tagTxt+'</span>'+(clash?' <span class="tag olap" title="Overlaps with other leave in this department">Overlap</span>':'')+'</div>'+
     '<div class="c-act">'+(st==='planned'||st==='booked'?'<label class="chk"><input type="checkbox" data-act="toggle-booked" data-id="'+l.id+'" '+(l.booked?'checked':'')+'> Flight booked</label>':'')+(st==='planned'||st==='booked'||st==='away'?'<label class="chk"><input type="checkbox" data-act="toggle-return" data-id="'+l.id+'" '+(l.returnBooked?'checked':'')+'> Return flight booked</label>':'')+(isManual?btn('Recalculate','lv-auto','data-id="'+l.id+'"','sm ghost'):'')+btn('Calendar','goto-cal','data-n="'+o+'"','sm ghost')+btn('Edit','edit-leave','data-id="'+l.id+'"','sm')+'</div></div>';
 }
 
@@ -974,7 +1046,7 @@ VIEWS.crew=function(){
   var known={};
   state.settings.groups.forEach(function(g){
     known[g.id]=1; var mem=membersOf(g.id); if(!mem.length) return;
-    h+='<section class="card"><div class="ch"><h2>'+esc(g.name)+'</h2><span class="muted small">'+(g.pattern==='rotation'?'Fixed rotation':'Flexible leave')+'</span></div><div class="list" style="margin-top:10px">'+mem.map(function(c){return crewRow(c,t,y);}).join('')+'</div></section>';
+    h+='<section class="card dept" style="--gc:'+g.color+'"><div class="ch"><h2>'+esc(g.name)+'</h2><span class="muted small">'+(g.pattern==='rotation'?'Fixed rotation':'Flexible leave')+'</span></div><div class="list" style="margin-top:10px">'+mem.map(function(c){return crewRow(c,t,y);}).join('')+'</div></section>';
   });
   var orphans=state.crew.filter(function(c){return c.active&&!known[c.group];});
   if(orphans.length) h+='<section class="card"><h2>Unassigned</h2><div class="list" style="margin-top:10px">'+orphans.map(function(c){return crewRow(c,t,y);}).join('')+'</div></section>';
@@ -988,7 +1060,7 @@ VIEWS.crew=function(){
 };
 function crewRow(c,t,y){
   var n=crewNow(c,t), nx=nextLeaveOf(c,t), b=balance(c,y), st;
-  if(n.away) st='<b>On leave</b>, back '+fmtDS(n.b); else if(nx) st='Onboard · next leave '+fmtS(pd(nx.off)); else st='Onboard';
+  if(n.away) st='<b>On leave</b>, back '+fmtDS(n.b)+(n.l.retFlight?' · flight '+esc(n.l.retFlight):''); else if(nx) st='Onboard · next leave '+fmtS(pd(nx.off))+(nx.outFlight?' · flight '+esc(nx.outFlight):''); else st='Onboard';
   var over=b.used>b.allow;
   return '<div class="row">'+avatar(c)+'<div class="grow" style="flex:1 1 180px"><b>'+esc(c.name)+'</b><span class="muted t">'+esc(c.role||'No role set')+' · '+st+'</span></div><div style="width:150px;flex:none"><div class="meter '+(over?'over':'')+'"><i class="u" style="width:'+Math.min(100,b.used/b.allow*100)+'%"></i></div><div class="muted small" style="margin-top:3px">'+(over?(b.used-b.allow)+' over':b.left+' of '+b.allow+' left')+'</div></div>'+btn('Open','open-crew','data-id="'+c.id+'"','sm')+'</div>';
 }
@@ -1026,6 +1098,7 @@ VIEWS.backup=function(){
 /* ================= render ================= */
 var TABS=[['overview','Overview'],['calendar','Calendar'],['rotation','Rotation'],['crew','Crew'],['backup','Backup']];
 function render(){
+  document.body.setAttribute('data-page',AUTH.locked?'lock':(VIEWS[ui.tab]?ui.tab:'overview'));
   if(AUTH.locked){renderLock();return;}
   document.body.classList.remove('locked');
   $('#brand').innerHTML=LOGO+'<div><b>Crew leave tracker</b>'+(state.settings.vessel?'<small>'+esc(state.settings.vessel)+'</small>':'')+'</div>';
@@ -1058,7 +1131,7 @@ function openLeave(o){
   var crewId=ex?ex.crewId:(o.crewId||'');
   var off=ex?ex.off:(isIso(o.off)?o.off:iso(nextBoundary(t)));
   var back=ex?ex.back:(isIso(o.back)?o.back:iso(pd(off)+autoLen(crewById(crewId))));
-  ui.modal={type:'leave',id:ex?ex.id:null,prevOff:off,mode:ex?(ex.mode||'manual'):'manual',wasAuto:!!(ex&&ex.mode==='auto'),changed:false,orig:ex?{crewId:ex.crewId,off:ex.off,back:ex.back}:null};
+  ui.modal={type:'leave',outPaid:ex?ex.outPaid:'',retPaid:ex?ex.retPaid:'',id:ex?ex.id:null,prevOff:off,mode:ex?(ex.mode||'manual'):'manual',wasAuto:!!(ex&&ex.mode==='auto'),changed:false,orig:ex?{crewId:ex.crewId,off:ex.off,back:ex.back}:null};
   var exAutoFuture=!!(ex&&ex.mode==='auto'&&!ex.booked&&!ex.returnBooked&&pd(ex.off)>t&&groupById((crewById(ex.crewId)||{}).group).pattern==='rotation');
   var opts='<option value="">Choose crew member…</option>'+state.settings.groups.map(function(g){
     var m=membersOf(g.id); if(!m.length) return '';
@@ -1068,19 +1141,24 @@ function openLeave(o){
   openModal(modalHead(ex?'Edit leave':'Plan leave','Set the day leave starts and the day they are back on the vessel. Travel days are optional and can be added at any time.')+
     '<div class="f"><label for="lv-crew">Crew member</label><select id="lv-crew" data-live="1">'+opts+'</select></div>'+
     '<div id="lv-mode-wrap"></div>'+
-    '<div class="g2"><div class="f"><label for="lv-off">Leave starts</label><input type="date" id="lv-off" value="'+off+'" data-live="1"></div>'+
-    '<div class="f"><label for="lv-back">Back on the vessel</label><input type="date" id="lv-back" value="'+back+'" data-live="1"></div></div>'+
+    '<div class="g2"><div class="f"><label for="lv-off-t">Leave starts</label>'+dateField('lv-off',off)+'</div>'+
+    '<div class="f"><label for="lv-back-t">Back on the vessel</label>'+dateField('lv-back',back)+'</div></div>'+
     '<div class="f" style="margin-top:-4px"><span class="lab">Set the return date</span><div class="qb">'+
     btn('1 month','lv-set','data-kind="month"','sm')+btn('30 days','lv-set','data-kind="days" data-n="30"','sm')+btn('45 days','lv-set','data-kind="days" data-n="45"','sm')+btn('60 days','lv-set','data-kind="days" data-n="60"','sm')+
     btn('Snap to 1st / last day','lv-set','data-kind="snap"','sm')+btn('−1 day','lv-set','data-kind="step" data-n="-1"','sm ghost')+btn('+1 day','lv-set','data-kind="step" data-n="1"','sm ghost')+btn('+7 days','lv-set','data-kind="step" data-n="7"','sm ghost')+'</div></div>'+
     '<div class="f"><span class="lab">Travel days (optional, add or change at any time)</span><div class="g2" style="margin-top:4px">'+
-    '<div class="f" style="margin:0"><label for="lv-tout">Travel day home</label><div style="display:flex;gap:6px;align-items:center"><input type="date" id="lv-tout" value="'+((ex&&ex.travelOut)||'')+'">'+btn('Clear','lv-tclear','data-f="lv-tout"','sm ghost')+'</div></div>'+
-    '<div class="f" style="margin:0"><label for="lv-tback">Travel day back to the vessel</label><div style="display:flex;gap:6px;align-items:center"><input type="date" id="lv-tback" value="'+((ex&&ex.travelBack)||'')+'">'+btn('Clear','lv-tclear','data-f="lv-tback"','sm ghost')+'</div></div></div></div>'+
+    '<div class="f" style="margin:0"><label for="lv-tout-t">Travel day home</label><div style="display:flex;gap:6px;align-items:center">'+dateField('lv-tout',(ex&&ex.travelOut)||'')+btn('Clear','lv-tclear','data-f="lv-tout"','sm ghost')+'</div></div>'+
+    '<div class="f" style="margin:0"><label for="lv-tback-t">Travel day back to the vessel</label><div style="display:flex;gap:6px;align-items:center">'+dateField('lv-tback',(ex&&ex.travelBack)||'')+btn('Clear','lv-tclear','data-f="lv-tback"','sm ghost')+'</div></div></div></div>'+
     '<div id="lv-summary"></div>'+
     '<div class="f"><label for="lv-note">Note (optional)</label><input type="text" id="lv-note" value="'+esc(ex?ex.note:'')+'" placeholder="e.g. extended for owner trip"></div>'+
-    '<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:4px"><label class="chk"><input type="checkbox" id="lv-booked" data-live="1" '+(ex&&ex.booked?'checked':'')+'> Flight booked (going home)</label><label class="chk"><input type="checkbox" id="lv-return" data-live="1" '+(ex&&ex.returnBooked?'checked':'')+'> Return flight booked</label></div>'+
+    '<div class="flbox"><span class="lab">Flights</span>'+flightRow('out','Flight home',ex&&ex.booked,ex&&ex.outFlight,ui.modal.outPaid)+flightRow('ret','Return flight',ex&&ex.returnBooked,ex&&ex.retFlight,ui.modal.retPaid)+'</div>'+
     '<div class="mf">'+(ex&&!exAutoFuture?btn('Delete leave','lv-delete','','danger'):'')+'<span style="flex:1"></span>'+btn('Cancel','close-modal')+'<button class="btn primary" id="lv-save" data-act="lv-save">Save leave</button></div>');
   leaveChanged();
+}
+function flightRow(w,label,booked,num,paid){
+  return '<div class="flrow"><label class="chk fltick"><input type="checkbox" id="'+(w==='out'?'lv-booked':'lv-return')+'" data-live="1" '+(booked?'checked':'')+'> '+label+' booked</label>'+
+    '<input type="text" id="lv-'+w+'fl" class="flinput" data-flight="'+w+'" aria-label="'+label+' number" placeholder="Flight no., e.g. QR1371" value="'+esc(num||'')+'" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">'+
+    '<span class="paidgrp"><span class="paidlab">Paid by</span><div class="seg paid" role="group" aria-label="'+label+' paid by"><button type="button" data-act="lv-paid" data-w="'+w+'" data-v="boat" aria-pressed="'+(paid==='boat')+'">Boat</button><button type="button" data-act="lv-paid" data-w="'+w+'" data-v="own" aria-pressed="'+(paid==='own')+'">Own</button></div></span></div>';
 }
 function leaveDraft(){return {crewId:val('lv-crew'),off:val('lv-off'),back:val('lv-back'),tout:val('lv-tout'),tback:val('lv-tback')};}
 function followingLeaves(crewId,origBackIso,excludeId){
@@ -1116,7 +1194,7 @@ function leaveChanged(){
   if(bal.total>bal.allow) msgs+='<div class="msg warn">'+esc(c.name)+' would be '+plural(bal.total-bal.allow,'day')+' over the '+bal.allow+'-day allowance for '+esc(leaveYearLabel(yr))+'.</div>';
   if(c.leaveMode==='blocks'&&days>c.blockDays) msgs+='<div class="msg warn">'+plural(days-c.blockDays,'day')+' longer than the '+c.blockDays+'-day block.</div>';
   if(g.maxAway>0){
-    var keep=JSON.stringify(state), simId=ui.modal.id||'_new', clashNames=null;
+    var keep=JSON.stringify(state), simId=ui.modal.id||'_new', clashNames=null, olap={};
     try{
       if(ui.modal.id){var lx=state.leaves.filter(function(x){return x.id===simId;})[0]; if(lx){lx.crewId=d.crewId;lx.off=d.off;lx.back=d.back;lx.booked=chk('lv-booked');lx.returnBooked=chk('lv-return');lx.mode=ui.modal.mode==='auto'?'auto':'manual';}}
       else state.leaves.push({id:simId,crewId:d.crewId,off:d.off,back:d.back,note:'',booked:chk('lv-booked'),returnBooked:chk('lv-return'),mode:'manual',demo:false});
@@ -1125,11 +1203,12 @@ function leaveChanged(){
       if(me){
         var mo=pd(me.off), mb=pd(me.back), gids={}; state.crew.forEach(function(x){if(x.group===c.group&&x.active&&x.id!==c.id)gids[x.id]=1;});
         var oth=state.leaves.filter(function(l){return gids[l.crewId];});
-        for(var n=mo;n<mb&&!clashNames;n++){var act=oth.filter(function(l){return n>=pd(l.off)&&n<pd(l.back);}); if(act.length+1>g.maxAway) clashNames=act.map(function(l){return crewById(l.crewId).name;});}
+        for(var n=mo;n<mb;n++){var act=oth.filter(function(l){return n>=pd(l.off)&&n<pd(l.back);}); if(act.length+1>g.maxAway){act.forEach(function(l){var nm=crewById(l.crewId).name;if(!olap[nm])olap[nm]={from:n,to:n,days:0};olap[nm].to=n;olap[nm].days++;});}}
+        var nms=Object.keys(olap); if(nms.length) clashNames=nms;
       }
     }catch(e){}
     state=normalize(JSON.parse(keep)); conflictCache={key:'',val:null};
-    if(clashNames) msgs+='<div class="msg warn">'+esc(g.name)+' allows '+g.maxAway+' away at a time. With these dates this overlaps '+esc(clashNames.join(', '))+'.</div>';
+    if(clashNames) msgs+='<div class="msg info">Overlaps with '+clashNames.map(function(nm){var o=olap[nm];return esc(nm)+' for '+plural(o.days,'day')+' ('+esc(o.from===o.to?fmtS(o.from):fmtS(o.from)+' to '+fmtS(o.to))+')';}).join(' and ')+'. That is fine; '+esc(g.name.toLowerCase())+' will just have one more crew away on those days.</div>';
   }
   var shiftHtml='';
   box.innerHTML='<div class="sumbox"><p><b>'+plural(days,'leave day')+'</b>'+(days>0?' <span class="muted">('+esc(fmtDS(chargedBounds(o,b)[0]))+' to '+esc(fmtDS(chargedBounds(o,b)[1]))+')</span>':'')+'</p><p class="muted small">Leave starts '+esc(fmtDS(o))+', back on the vessel '+esc(fmtDS(b))+'. '+(isIso(d.tout)||isIso(d.tback)?'Travel days: '+[isIso(d.tout)?'home '+fmtDS(pd(d.tout)):'',isIso(d.tback)?'back '+fmtDS(pd(d.tback)):''].filter(Boolean).join(', ')+'.':'No travel days added.')+'</p>'+(isIso(d.tout)&&Math.abs(pd(d.tout)-o)>3?'<div class="msg warn">The travel day home is '+plural(Math.abs(pd(d.tout)-o),'day')+' away from the start of leave. Check the date.</div>':'')+(isIso(d.tback)&&Math.abs(pd(d.tback)-b)>3?'<div class="msg warn">The travel day back is '+plural(Math.abs(pd(d.tback)-b),'day')+' away from the return date. Check the date.</div>':'')+'<p class="small" style="margin-top:6px">'+esc(firstName(c.name))+' has taken <b>'+nowBal.used+'</b> of '+nowBal.allow+' days so far in leave year '+esc(leaveYearLabel(yr))+'.'+(c.leaveMode==='blocks'&&leaveNo>0?(leaveNo>nowBal.blocks?' This would be leave '+leaveNo+' this year (the plan is '+nowBal.blocks+').':' This is leave '+leaveNo+' of '+nowBal.blocks+'.'):'')+'</p></div>'+msgs+shiftHtml;
@@ -1144,8 +1223,9 @@ function saveLeave(){
     var l=state.leaves.filter(function(x){return x.id===ui.modal.id;})[0]; if(!l) return;
     l.crewId=d.crewId;l.off=d.off;l.back=d.back;l.note=note;l.booked=booked;l.returnBooked=returnBooked;
     l.travelOut=isIso(d.tout)?d.tout:null;l.travelBack=isIso(d.tback)?d.tback:null;
+    l.outFlight=cleanFlight(val('lv-outfl'));l.retFlight=cleanFlight(val('lv-retfl'));l.outPaid=paidV(ui.modal.outPaid);l.retPaid=paidV(ui.modal.retPaid);
     l.mode=ui.modal.mode==='auto'?'auto':'manual';
-  } else state.leaves.push({id:uid(),crewId:d.crewId,off:d.off,back:d.back,note:note,booked:booked,returnBooked:returnBooked,travelOut:isIso(d.tout)?d.tout:null,travelBack:isIso(d.tback)?d.tback:null,mode:'manual',demo:false});
+  } else state.leaves.push({id:uid(),crewId:d.crewId,off:d.off,back:d.back,note:note,booked:booked,returnBooked:returnBooked,travelOut:isIso(d.tout)?d.tout:null,travelBack:isIso(d.tback)?d.tback:null,outFlight:cleanFlight(val('lv-outfl')),retFlight:cleanFlight(val('lv-retfl')),outPaid:paidV(ui.modal.outPaid),retPaid:paidV(ui.modal.retPaid),mode:'manual',demo:false});
   closeModal(); commit(); toast('Leave saved',true,pd(d.off));
 }
 
@@ -1267,6 +1347,8 @@ function openProfile(id,year){
   ui.modal={type:'profile',id:id,year:year};
   var g=groupById(c.group), b=balance(c,year), ls=leavesOfCrew(c.id).slice().reverse();
   var det=[['Department',g.name],['Role',c.role||'Not set'],['Leave',c.leaveMode==='blocks'?c.allowance+' days a year in '+c.blockDays+'-day blocks':c.allowance+' days a year, flexible'],['Repatriation airport',c.home||'Not set'],['Notes',c.notes||'None']];
+  var nowL=crewNow(c,t), curL=nowL.away?nowL.l:nextLeaveOf(c,t);
+  if(curL){det.splice(det.length-1,0,[nowL.away?'Current leave':'Next leave',fmtDS(pd(curL.off))+' to '+fmtDS(pd(curL.back))]);det.splice(det.length-1,0,['Flight home',curL.outFlight||curL.outPaid||curL.booked?(curL.outFlight||'Booked')+(curL.outPaid?' · '+paidTxt(curL.outPaid):''):'Not booked']);det.splice(det.length-1,0,['Return flight',curL.retFlight||curL.retPaid||curL.returnBooked?(curL.retFlight||'Booked')+(curL.retPaid?' · '+paidTxt(curL.retPaid):''):'Not booked']);}
   if(g.pattern==='rotation'&&c.active){var mm=membersOf(c.group),ix=mm.indexOf(c),pv=mm.length>1?mm[(ix-1+mm.length)%mm.length]:null;det.splice(1,0,['Leave rotation',pv?'Goes after '+pv.name+(pv.role?' ('+pv.role+')':'')+(ix===0?' · first in the order':''):'Only person in this rotation']);}
   openModal('<div class="mh"><div style="display:flex;gap:12px;align-items:center">'+avatar(c)+'<div><h2>'+esc(c.name)+'</h2><p class="muted small">'+esc(c.role||'No role')+' · '+esc(g.name)+(c.active?'':' · former crew')+'</p></div></div><button class="btn sm ghost" data-act="close-modal" aria-label="Close">✕</button></div>'+
     '<dl class="kv">'+det.map(function(d){return '<dt>'+esc(d[0])+'</dt><dd>'+esc(d[1])+'</dd>';}).join('')+'</dl>'+
@@ -1308,14 +1390,15 @@ function renderSettings(){
   openModal(modalHead('Settings')+
     (AUTH.rec?'<div class="sumbox" style="margin-bottom:14px"><p><b>Login</b> <span class="muted">· signed in as '+esc(AUTH.rec.user)+' · '+plural(codesLeft(),'recovery code')+' left</span></p><div class="actions" style="margin-top:8px">'+btn('Change password','auth-open','data-k="change-pw"','sm')+btn('Change username','auth-open','data-k="change-user"','sm')+btn('New recovery codes','auth-open','data-k="new-codes"','sm')+btn('Lock now','auth-lock','','sm')+'</div></div>':'')+
     '<div class="f"><label for="st-vessel">Vessel name (shown in the header)</label><input type="text" id="st-vessel" value="'+esc(s.vessel)+'" placeholder="Optional"></div>'+
-    '<div class="f"><label for="st-track">Tracking starts</label><input type="date" id="st-track" value="'+esc(s.trackStart||'')+'"><small>Leave before this date is not counted against anyone’s allowance.</small></div>'+
+    '<div class="f"><label for="st-bg">Background (this device)</label><select id="st-bg"><option value="anim"'+(bgMode()==='anim'?' selected':'')+'>Calendar, turning month to month</option><option value="still"'+(bgMode()==='still'?' selected':'')+'>Calendar, still</option><option value="off"'+(bgMode()==='off'?' selected':'')+'>Plain</option></select></div>'+
+    '<div class="f"><label for="st-track-t">Tracking starts</label>'+dateField('st-track',s.trackStart||'')+'<small>Leave before this date is not counted against anyone’s allowance.</small></div>'+
     '<div class="g2"><div class="f"><label for="st-year">Leave year starts</label><select id="st-year">'+MONL.map(function(m,i){return '<option value="'+(i+1)+'"'+(s.yearStartMonth===i+1?' selected':'')+'>1 '+m+'</option>';}).join('')+'</select></div>'+
     '<div class="f"><label for="st-allow">Default leave days per year</label><input type="number" id="st-allow" min="1" value="'+s.allowance+'"></div></div>'+
     '<div class="g2"><div class="f"><label for="st-block">Default block length (days)</label><input type="number" id="st-block" min="1" value="'+s.blockDays+'"></div>'+
     '<div class="f"><label for="st-travel">How leave days are counted</label><select id="st-travel"><option value="away"'+(s.dayCount==='away'?' selected':'')+'>Return date minus leaving date (1 Dec to 31 Dec = 30)</option><option value="between"'+(s.dayCount==='between'?' selected':'')+'>Only the days in between (1 Dec to 31 Dec = 29)</option><option value="inclusive"'+(s.dayCount==='inclusive'?' selected':'')+'>Both dates included (1 Dec to 31 Dec = 31)</option></select></div></div>'+
-    '<h3 style="margin-top:8px">Departments</h3><p class="muted small" style="margin-bottom:8px">A rotation follows a fixed order. “Away at a time” flags clashes; “Month all onboard” adds a month with everyone onboard after the last person in the order, before it starts again.</p>'+
+    '<h3 style="margin-top:8px">Departments</h3><p class="muted small" style="margin-bottom:8px">A rotation follows a fixed order. “Usual number away” only marks overlaps on the calendar, it never stops you planning them; “Month all onboard” adds a month with everyone onboard after the last person in the order, before it starts again.</p>'+
     gs.map(function(g,i){return '<div class="sumbox" style="margin-bottom:8px"><div class="g2"><div class="f"><label>Name</label><input type="text" data-sg="name" data-i="'+i+'" value="'+esc(g.name)+'"></div><div class="f"><label>Pattern</label><select data-sg="pattern" data-i="'+i+'"><option value="rotation"'+(g.pattern==='rotation'?' selected':'')+'>Rotation (fixed order)</option><option value="flexible"'+(g.pattern==='flexible'?' selected':'')+'>Flexible (no order)</option></select></div></div>'+
-      '<div class="g2"><div class="f"><label>Away at a time (0 = no limit)</label><input type="number" min="0" data-sg="maxAway" data-i="'+i+'" value="'+g.maxAway+'"></div><div class="f"><label>Month all onboard</label><select data-sg="overlapEvery" data-i="'+i+'"><option value="0"'+(g.overlapEvery?'':' selected')+'>No</option><option value="1"'+(g.overlapEvery?' selected':'')+'>Yes, after the last person in the order</option></select></div></div>'+
+      '<div class="g2"><div class="f"><label>Usual number away (0 = don’t mark)</label><input type="number" min="0" data-sg="maxAway" data-i="'+i+'" value="'+g.maxAway+'"></div><div class="f"><label>Month all onboard</label><select data-sg="overlapEvery" data-i="'+i+'"><option value="0"'+(g.overlapEvery?'':' selected')+'>No</option><option value="1"'+(g.overlapEvery?' selected':'')+'>Yes, after the last person in the order</option></select></div></div>'+
       '<div class="actions">'+(inUse(g.id)||gs.length<2?'<span class="muted small">Has crew, cannot be removed</span>':btn('Remove department','sg-del','data-i="'+i+'"','sm danger'))+'</div></div>';}).join('')+
     btn(ic('plus')+' Add department','sg-add','','sm')+
     '<div id="st-err"></div><div class="mf">'+btn('Cancel','close-modal')+'<button class="btn primary" data-act="settings-save">Save settings</button></div>',true);
@@ -1337,7 +1420,7 @@ function saveSettings(){
     if(cut&&ui.modal.confirmTrack!==nt){ui.modal.confirmTrack=nt;$('#st-err').innerHTML='<div class="msg bad">Moving the tracking start to '+esc(fmt(pd(nt)))+' will permanently delete '+plural(cut,'leave record')+' that start before that date. Click Save settings again to confirm, or Cancel.</div>';return;}
   }
   pushUndo(); var s=state.settings;
-  s.vessel=val('st-vessel').trim(); if(isIso(nt)){s.trackStart=nt;state.leaves=state.leaves.filter(function(l){return l.off>=nt;});} s.yearStartMonth=parseInt(val('st-year'))||1; s.allowance=parseInt(val('st-allow'))||90; s.blockDays=parseInt(val('st-block'))||30; s.dayCount=val('st-travel')||'away';
+  bgSetMode(val('st-bg')||'anim'); s.vessel=val('st-vessel').trim(); if(isIso(nt)){s.trackStart=nt;state.leaves=state.leaves.filter(function(l){return l.off>=nt;});} s.yearStartMonth=parseInt(val('st-year'))||1; s.allowance=parseInt(val('st-allow'))||90; s.blockDays=parseInt(val('st-block'))||30; s.dayCount=val('st-travel')||'away';
   s.groups=gs.map(function(g,i){return {id:g.id,name:g.name.trim(),pattern:g.pattern,maxAway:g.maxAway,overlapEvery:g.overlapEvery,color:g.color||PALETTE[i%PALETTE.length]};});
   closeModal(); commit(); toast('Settings saved',true);
 }
@@ -1436,6 +1519,8 @@ H['plan-next']=function(el){
 H['gen-plan']=function(el){openPlan(el.dataset.gid);};
 H['pl-apply']=applyPlan;
 H['lv-save']=saveLeave;
+H['lv-paid']=function(el){var m=ui.modal;if(!m)return;var k=el.dataset.w==='out'?'outPaid':'retPaid';m[k]=m[k]===el.dataset.v?'':el.dataset.v;
+  document.querySelectorAll('[data-act="lv-paid"][data-w="'+el.dataset.w+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===m[k]));});};
 H['lv-tclear']=function(el){setVal(el.dataset.f,'');leaveChanged();};
 H['lv-delete']=function(){
   var id=ui.modal.id; pushUndo(); state.leaves=state.leaves.filter(function(l){return l.id!==id;}); closeModal(); commit(); toast('Leave deleted',true);
@@ -1522,6 +1607,8 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.classList&&t.classList.contains('dnative')){var id=t.dataset.for, tx=document.querySelector('.dtext[data-for="'+id+'"]'); if(isIso(t.value)&&tx){tx.value=toDMY(t.value);tx.classList.remove('bad');} dfSetHidden(id,isIso(t.value)?t.value:''); return;}
+  if(t.classList&&t.classList.contains('dtext')) return;
   if(t.id==='restoreFile'&&t.files&&t.files[0]){readFile(t.files[0]);return;}
   if(t.id==='authRestore'&&t.files&&t.files[0]){restoreAtSetup(t.files[0]);return;}
   if(t.dataset&&t.dataset.act&&t.type==='checkbox'&&H[t.dataset.act]&&t.dataset.act!=='lv-set') return; // handled on click
@@ -1538,13 +1625,21 @@ document.addEventListener('change',function(e){
   else if(ui.modal.type==='crew') crewFormChanged(t);
 });
 document.addEventListener('input',function(e){
-  var t=e.target; if(!ui.modal) return;
+  var t=e.target;
+  if(t.classList&&t.classList.contains('dtext')){dtextInput(t,e);return;}
+  if(t.classList&&t.classList.contains('flinput')){
+    var pos=t.selectionStart, up=t.value.toUpperCase().replace(/[^A-Z0-9 ]/g,''); if(up!==t.value){t.value=up;try{t.setSelectionRange(pos,pos);}catch(x){}}
+    var bx=document.getElementById(t.dataset.flight==='out'?'lv-booked':'lv-return'); if(up.trim()&&bx&&!bx.checked){bx.checked=true;leaveChanged();}
+    return;
+  }
+  if(!ui.modal) return;
   if(ui.modal.type==='leave'&&t.dataset.live&&t.type!=='date') leaveChanged();
   if(ui.modal.type==='crew'&&(t.id==='cf-allow'||t.id==='cf-block')) crewFormChanged();
   if(ui.modal.type==='clear'&&t.id==='clr'){var b=$('#clr-go');if(b)b.disabled=t.value.trim()!=='DELETE';}
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&ui.modal){closeModal();return;}
+  if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('dtext')) dtextCommit(e.target,true);
   if(e.key==='Enter'&&ui.modal&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='radio'&&!(e.target.closest&&e.target.closest('form[data-auth]'))){
     var p=$('#modalRoot .btn.primary'); if(p&&!p.disabled){e.preventDefault();p.click();}
   }
@@ -1632,7 +1727,7 @@ function codesBlock(codes){
     '<p class="muted small">Each code works once. Keep them somewhere safe and separate from your backup files, for example printed or in a password manager. Your username is not in the file.</p>';
 }
 function renderLock(){
-  document.body.classList.add('locked');
+  document.body.classList.add('locked'); document.body.setAttribute('data-page','lock');
   $('#brand').innerHTML=LOGO+'<div><b>Crew leave tracker</b></div>';
   $('#tabs').innerHTML=''; $('#modalRoot').innerHTML=''; ui.modal=null;
   var v=AUTH.view, h='', busy=AUTH.busy?' disabled':'';
@@ -1808,6 +1903,118 @@ document.addEventListener('submit',function(e){
   var fn=AUTH_SUBMIT[f.dataset.auth]; if(fn) fn();
 });
 
+/* ================= date fields (DD/MM/YYYY, auto-advancing) ================= */
+function dateField(id,isoV){
+  var v=isIso(isoV)?isoV:'';
+  return '<div class="dfield"><input type="text" class="dtext" id="'+id+'-t" data-for="'+id+'" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" spellcheck="false" value="'+(v?toDMY(v):'')+'">'+
+    '<span class="dpick" title="Pick from a calendar">'+ic('calendar')+'<input type="date" class="dnative" data-for="'+id+'" tabindex="-1" aria-label="Pick a date from a calendar" value="'+v+'"></span>'+
+    '<input type="hidden" id="'+id+'" value="'+v+'"></div>';
+}
+function dmyParts(raw){
+  var parts=['','',''], p=0;
+  for(var i=0;i<raw.length&&p<3;i++){
+    var ch=raw.charAt(i);
+    if(/[0-9]/.test(ch)){
+      if(p===2){if(parts[2].length<4)parts[2]+=ch;continue;}
+      parts[p]+=ch;
+      var lim=p===0?3:1;
+      if(parts[p].length===1&&+ch>lim){parts[p]='0'+ch;p++;}
+      else if(parts[p].length===2){p++;}
+    } else if(/[\/.\-\s,]/.test(ch)){
+      if(p<2&&parts[p].length===1){parts[p]='0'+parts[p];p++;}
+    }
+  }
+  var text=parts[0]; if(p>=1) text+='/'+parts[1]; if(p>=2) text+='/'+parts[2];
+  return {d:parts[0],m:parts[1],y:parts[2],text:text};
+}
+function validIsoDate(s){return isIso(s)&&iso(pd(s))===s;}
+function dtextInput(t,e){
+  var atEnd=t.selectionStart===t.value.length&&t.selectionEnd===t.value.length, del=e&&e.inputType&&e.inputType.indexOf('delete')===0;
+  if(atEnd&&!del){var f=dmyParts(t.value); if(f.text!==t.value) t.value=f.text;}
+  dtextCommit(t,false);
+}
+function dtextCommit(t,final){
+  var f=dmyParts(t.value), d=f.d, m=f.m, y=f.y;
+  if(final){ if(d.length===1)d='0'+d; if(m.length===1)m='0'+m; if(y.length===2)y='20'+y; }
+  var isoV='';
+  if(d.length===2&&m.length===2&&y.length===4){var c=y+'-'+m+'-'+d; if(validIsoDate(c)) isoV=c;}
+  if(final&&isoV) t.value=toDMY(isoV);
+  var empty=!t.value.trim(), done=(f.d.length===2&&f.m.length===2&&f.y.length===4);
+  t.classList.toggle('bad',!isoV&&!empty&&(final||done));
+  t.setAttribute('aria-invalid',String(!isoV&&!empty&&(final||done)));
+  dfSetHidden(t.dataset.for,isoV);
+}
+function dfSetHidden(id,v){
+  var h=document.getElementById(id); if(!h||h.value===v) return;
+  h.value=v; var n=document.querySelector('.dnative[data-for="'+id+'"]'); if(n) n.value=v;
+  h.dispatchEvent(new Event('change',{bubbles:true}));
+}
+document.addEventListener('focusout',function(e){var t=e.target; if(t&&t.classList&&t.classList.contains('dtext')) dtextCommit(t,true);});
+document.addEventListener('click',function(e){
+  var n=e.target&&e.target.closest&&e.target.closest('.dpick'); if(!n) return;
+  var inp=n.querySelector('.dnative'); if(!inp) return;
+  var h=document.getElementById(inp.dataset.for); if(h&&isIso(h.value)) inp.value=h.value;
+  if(typeof inp.showPicker==='function'){try{inp.showPicker();e.preventDefault();}catch(x){}}
+});
+
+/* ================= background: calendar page turning month to month ================= */
+var LS_BG='pelorus-leave:bg';
+var BG={y:0,m:0,timer:0,raf:0,wait:7000,dur:2600,busy:false};
+function bgMode(){var v='anim';try{v=localStorage.getItem(LS_BG)||'anim';}catch(e){}return v==='still'||v==='off'?v:'anim';}
+function bgReduced(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){return false;}}
+function bgSetMode(v){try{localStorage.setItem(LS_BG,v);}catch(e){}bgApply();}
+function bgSheet(y,m){
+  return '<div class="bghead"><span class="bgring"></span><span class="bgring"></span><b class="bgm">'+MONL[m]+'</b><span class="bgy">'+y+'</span></div><div class="bgbody"></div>';
+}
+function bgNext(y,m){var n=m===11?{y:y+1,m:0}:{y:y,m:m+1};if(BG.by!=null&&(n.y*12+n.m)-(BG.by*12+BG.bm)>11){n={y:BG.by,m:BG.bm};}return n;}
+function bgFill(){
+  var r=document.getElementById('bgcal'); if(!r||!BG.cur) return;
+  var nx=bgNext(BG.y,BG.m);
+  BG.cur.innerHTML=bgSheet(BG.y,BG.m); BG.next.innerHTML=bgSheet(nx.y,nx.m);
+  BG.cur.style.clipPath=''; BG.flap.style.clipPath='polygon(0 0,0 0,0 0)'; BG.flap.style.transform=''; BG.wrap.style.visibility='hidden';
+}
+function bgClip(W,H,k,keep){
+  var pts=[[0,0],[W,0],[W,H],[0,H]], out=[];
+  for(var i=0;i<4;i++){var a=pts[i],b=pts[(i+1)%4],fa=a[0]-a[1]-k,fb=b[0]-b[1]-k,ia=keep?fa>=0:fa<0,ib=keep?fb>=0:fb<0;
+    if(ia) out.push(a);
+    if(ia!==ib){var u=fa/(fa-fb); out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]);}}
+  return out;
+}
+function bgPoly(p){return p.length<3?'polygon(0 0,0 0,0 0)':'polygon('+p.map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px';}).join(',')+')';}
+function bgFrame(W,H,k){
+  BG.cur.style.clipPath=bgPoly(bgClip(W,H,k,true));
+  BG.flap.style.clipPath=bgPoly(bgClip(W,H,k,false));
+  BG.flap.style.transform='matrix(0,1,1,0,'+k.toFixed(1)+','+(-k).toFixed(1)+')';
+}
+function bgPeel(){
+  clearTimeout(BG.timer);
+  if(bgMode()!=='anim'||bgReduced()||!BG.cur) return;
+  if(document.hidden){BG.timer=setTimeout(bgPeel,BG.wait);return;}
+  var r=BG.stage.getBoundingClientRect(), W=r.width, H=r.height; if(W<50||H<50){BG.timer=setTimeout(bgPeel,BG.wait);return;}
+  var k0=-H, k1=W, t0=null; BG.busy=true; BG.wrap.style.visibility='visible';
+  var step=function(ts){
+    if(t0===null) t0=ts; var u=Math.min(1,(ts-t0)/BG.dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    bgFrame(W,H,k0+(k1-k0)*e);
+    if(u<1){BG.raf=requestAnimationFrame(step);return;}
+    var nx=bgNext(BG.y,BG.m); BG.y=nx.y; BG.m=nx.m; bgFill(); BG.busy=false;
+    BG.timer=setTimeout(bgPeel,BG.wait);
+  };
+  BG.raf=requestAnimationFrame(step);
+}
+function bgApply(){
+  var root=document.getElementById('bgcal'); if(!root) return;
+  clearTimeout(BG.timer); cancelAnimationFrame(BG.raf); BG.busy=false;
+  var mode=bgMode(); root.className=mode==='off'?'bg-off':'';
+  if(mode==='off') return;
+  if(!BG.cur){
+    root.innerHTML='<div class="bgstage"><div class="bgpage bgnext"></div><div class="bgpage bgcur"></div><div class="bgflapwrap"><div class="bgpage bgflap"></div></div></div>';
+    BG.stage=root.querySelector('.bgstage'); BG.next=root.querySelector('.bgnext'); BG.cur=root.querySelector('.bgcur'); BG.flap=root.querySelector('.bgflap'); BG.wrap=root.querySelector('.bgflapwrap');
+    var d=new Date(); BG.y=BG.by=d.getFullYear(); BG.m=BG.bm=d.getMonth();
+  }
+  bgFill();
+  if(mode==='anim'&&!bgReduced()) BG.timer=setTimeout(bgPeel,Math.min(BG.wait,3500));
+}
+
 /* ================= boot ================= */
 var lastDay=null;
 function boot(){
@@ -1816,12 +2023,12 @@ function boot(){
   if(hasData(state)) ui.localOk=localSave();
   try{var h=(location.hash||'').slice(1); if(VIEWS[h]) ui.tab=h;}catch(e){}
   authLoad(); AUTH.view=AUTH.rec?'login':'setup'; AUTH.locked=!(AUTH.rec&&sessionUnlocked());
-  lastDay=todayN(); render(); initCloud();
+  lastDay=todayN(); render(); initCloud(); bgApply();
   setInterval(function(){var d=todayN(); if(d!==lastDay){lastDay=d;rebuildAll();if(!ui.modal)render();else ui.needRender=true;}},60000);
 }
 if(typeof document!=='undefined'&&typeof window!=='undefined'&&document.getElementById('view')) boot();
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={AUTH:AUTH,authLoad:authLoad,makeHash:makeHash,checkHash:checkHash,makeCodes:makeCodes,normCode:normCode,codesLeft:codesLeft,validAuth:validAuth,pd:pd,iso:iso,addMonths:addMonths,snap:snap,nextBoundary:nextBoundary,buildPlan:buildPlan,planStartFor:planStartFor,nextInfo:nextInfo,balance:balance,leaveDays:leaveDays,findConflicts:findConflicts,normalize:normalize,
+  module.exports={BG:BG,bgClip:bgClip,dmyParts:dmyParts,flightTxt:flightTxt,cleanFlight:cleanFlight,AUTH:AUTH,authLoad:authLoad,makeHash:makeHash,checkHash:checkHash,makeCodes:makeCodes,normCode:normCode,codesLeft:codesLeft,validAuth:validAuth,pd:pd,iso:iso,addMonths:addMonths,snap:snap,nextBoundary:nextBoundary,buildPlan:buildPlan,planStartFor:planStartFor,nextInfo:nextInfo,balance:balance,leaveDays:leaveDays,findConflicts:findConflicts,normalize:normalize,
     setState:function(s){state=s;conflictCache={key:'',val:null};},getState:function(){return state;},parseBackup:parseBackup,membersOf:membersOf,leavesOfGroup:leavesOfGroup,chainCount:chainCount,followingLeaves:followingLeaves,groupById:groupById,rebuildAll:rebuildAll,emptyState:emptyState,makeBackup:makeBackup,getWarnings:getWarnings,monthStart:monthStart,todayN:todayN,VIEWS:VIEWS,ui:ui,render:render,commit:commit,openLeave:openLeave,leaveChanged:leaveChanged,leaveDraft:leaveDraft,openPlan:openPlan,planCompute:planCompute,openCrewForm:openCrewForm,openProfile:openProfile,openSettings:openSettings,H:H};
 }
 })();
